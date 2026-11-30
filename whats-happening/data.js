@@ -4,7 +4,7 @@
    rewrites EVENTS and UPDATED; everything else is Michele's to curate.
    ===================================================================== */
 
-var UPDATED = "2026-11-24";
+var UPDATED = "2026-11-30";
 
 /* Areas: kw = Key West, lower = Lower Keys (Stock Island to Big Pine),
    middle = Middle Keys (Marathon), upper = Upper Keys (Key Largo, Islamorada) */
@@ -200,22 +200,29 @@ var GUIDES = {
    tix: true = buy tickets ahead; src: where the date was confirmed      */
 var EVENTS = [
   {s:"2026-12-03", e:"2026-12-17", n:"It's a Wonderful Life: A Live Radio Play", a:"kw", c:"theater", v:"Waterfront Playhouse, Mallory Square", b:"A 1940s radio studio on stage, with live sound effects and a jazz trio.", url:"https://waterfrontplayhouse.org", tix:true, src:"keysweekly.com"},
+  {s:"2026-12-04", n:"Islamorada Holiday Fest", a:"upper", c:"holiday", time:"4–10 pm", v:"Founders Park, Islamorada", b:"Santa, actual snow on the Great Lawn and a holiday parade at 7:30. Pure small-town Keys magic.", url:"https://islamoradachamber.com/holiday-fest/", src:"islamoradachamber.com"},
   {s:"2026-12-05", n:"Key West Holiday Parade", a:"kw", c:"holiday", time:"7 pm", v:"Duval Street", b:"Old Town lights up for the island-style holiday parade.", src:"keywesttourist.com"},
+  {s:"2026-12-06", n:"Eaton Street Christmas Stroll", a:"kw", c:"holiday", time:"3–6 pm", v:"Old Stone Church, 600 Eaton St", b:"A free, lovely little walk between Eaton Street's historic churches and Williams Hall. Very old-Key-West.", src:"keywesttourist.com"},
   {s:"2026-12-08", e:"2027-01-02", n:"Shooting Star", a:"kw", c:"theater", v:"Red Barn Theatre, 319 Duval St (rear)", b:"Key West favorites Dave Bootle and Lauren Thompson star in the holiday mainstage show.", url:"https://redbarntheatre.com", tix:true, src:"keysweekly.com"},
+  {s:"2026-12-10", n:"Shaun Cassidy", a:"kw", c:"music", v:"Key West Theater, 512 Eaton St", b:"Yes, that Shaun Cassidy! Bring your inner teenager.", url:"https://thekeywesttheater.com", tix:true, src:"songkick.com"},
   {s:"2026-12-11", n:"Holiday Concert & Bazaar", a:"kw", c:"holiday", time:"5–8 pm", v:"Key West Museum of Art & History (Custom House)", b:"Music and holiday shopping on the museum's sweeping porch.", url:"https://www.kwahs.org", src:"kwahs.org"},
-  {s:"2026-12-12", n:"Schooner Wharf Lighted Boat Parade", a:"kw", c:"holiday", time:"6 pm", v:"Historic Seaport", b:"Decorated boats parade through a dark harbor. Free, and one of the best nights of December. Bad weather pushes it to Sunday.", book:"chl-parade", src:"keysweekly.com"},
+  {s:"2026-12-12", n:"Schooner Wharf Lighted Boat Parade", a:"kw", c:"holiday", time:"6 pm (boats at 8 pm)", v:"Historic Seaport", b:"Decorated boats parade through a dark harbor. Free, and one of the best nights of December. Bad weather pushes it to Sunday.", book:"chl-parade", src:"keysweekly.com"},
+  {s:"2026-12-12", n:"Key Largo Boat Parade", a:"upper", c:"holiday", time:"7:30 pm", v:"Blackwater Sound, MM 103–104 bayside (Sundowners)", b:"Forty-plus years of twinkling boats and fireworks over Blackwater Sound. Grab a waterfront table early.", src:"events.keysweekly.com"},
+  {s:"2026-12-12", n:"Pigeon Key Holiday Spectacular", a:"middle", c:"holiday", time:"1–9 pm", v:"Pigeon Key, Marathon", b:"Santa, shark feedings and history tours on a tiny island under the old Seven Mile Bridge. Ride the shuttle out.", url:"https://pigeonkey.net/holiday-spectacular-2026/", tix:true, src:"pigeonkey.net"},
   {s:"2026-12-13", n:"Key West Triathlon", a:"kw", c:"sports", v:"Higgs Beach", b:"Swim, bike and run along the shoreline. Fun to cheer on, too.", src:"keywesttourist.com"},
-  {s:"2026-12-29", e:"2026-12-30", n:"Key West Home Tours (December)", a:"kw", c:"tours", time:"1–4 pm", v:"Old Town", b:"Peek inside four private historic homes plus the Oldest House, with docents at each.", url:"https://www.oirf.org/home-tours", tix:true, src:"oirf.org"},
-  {s:"2026-12-31", n:"New Year's Eve in Key West", a:"kw", c:"holiday", v:"Duval Street", b:"Key West rings in the new year with its famous midnight 'drops' up and down Duval. Book dinner early.", src:"keysweekly.com"},
+  {s:"2026-12-18", e:"2026-12-19", n:"Mac McAnally", a:"kw", c:"music", v:"Key West Theater, 512 Eaton St", b:"Jimmy Buffett's longtime Coral Reefer and a songwriting legend, two nights only. Parrotheads, buy now.", url:"https://thekeywesttheater.com", tix:true, src:"songkick.com"},
   {s:"2026-12-24", n:"Christmas Eve Sunset Sail", a:"kw", c:"holiday", v:"Schooner America 2.0, Historic Seaport", b:"Toast Christmas Eve under sail.", book:"chl-xmaseve", src:"FareHarbor"},
   {s:"2026-12-25", n:"Christmas Day on the Water", a:"kw", c:"holiday", v:"Schooner America 2.0, Historic Seaport", b:"A Christmas brunch sail or a Christmas Day sunset sail. A lovely way to spend the holiday.", book:"chl-xmas", src:"FareHarbor"},
+  {s:"2026-12-29", e:"2026-12-30", n:"Key West Home Tours (December)", a:"kw", c:"tours", time:"1–4 pm", v:"Old Town", b:"Peek inside four private historic homes plus the Oldest House, with docents at each.", url:"https://www.oirf.org/home-tours", tix:true, src:"oirf.org"},
+  {s:"2026-12-31", n:"New Year's Eve in Key West", a:"kw", c:"holiday", v:"Duval Street", b:"Key West rings in the new year with its famous midnight 'drops' up and down Duval. Book dinner early.", src:"keysweekly.com"},
   {s:"2026-12-31", n:"New Year's Eve on the Harbor", a:"kw", c:"holiday", v:"Historic Seaport", b:"A champagne sunset sail, then the Dockside Bash on the schooner, or a tiki-boat party at Schooner Wharf.", book:"chl-nye", src:"FareHarbor"},
   {s:"2027-01-01", n:"New Year's Day Champagne Sunset Sail", a:"kw", c:"holiday", v:"Schooner America 2.0", b:"Start the year the Key West way.", book:"chl-nyd", src:"FareHarbor"},
+  {s:"2027-01-02", n:"Keller Williams", a:"kw", c:"music", time:"8 pm", v:"Key West Theater, 512 Eaton St", url:"https://thekeywesttheater.com", tix:true, src:"Michele's January guide"},
   {s:"2027-01-05", e:"2027-01-09", n:"Christine Mild: For the Love of Country", a:"kw", c:"theater", v:"Red Barn Theatre", b:"Only a handful of shows, and hers sell out year after year.", url:"https://redbarntheatre.com", tix:true, src:"keysweekly.com"},
   {s:"2027-01-07", e:"2027-01-10", n:"Key West Literary Seminar", a:"kw", c:"festival", v:"Around town", b:"Four days of celebrated authors, readings and receptions.", url:"https://www.kwls.org/seminar/", tix:true, src:"kwls.org"},
   {s:"2027-01-07", e:"2027-01-09", n:"Blanche & Beyond", a:"kw", c:"theater", v:"Waterfront Playhouse", b:"Tennessee Williams at the height of his career, in the town he called home.", url:"https://waterfrontplayhouse.org", tix:true, src:"Michele's January guide"},
-  {s:"2027-01-02", n:"Keller Williams", a:"kw", c:"music", time:"8 pm", v:"Key West Theater, 512 Eaton St", url:"https://thekeywesttheater.com", tix:true, src:"Michele's January guide"},
   {s:"2027-01-12", n:"Jim Messina", a:"kw", c:"music", time:"8 pm", v:"Key West Theater", url:"https://thekeywesttheater.com", tix:true, src:"Michele's January guide"},
+  {s:"2027-01-13", n:"Ricky Skaggs & Kentucky Thunder", a:"kw", c:"music", v:"Key West Theater, 512 Eaton St", b:"Bluegrass royalty in an intimate room. The picking will knock your socks off.", url:"https://thekeywesttheater.com", tix:true, src:"jambase.com"},
   {s:"2027-01-15", e:"2027-01-17", n:"Key West Half Marathon & Runfest", a:"kw", c:"sports", v:"Island-wide", b:"13.1 miles at sea level. Expect road closures on race morning.", src:"keysweekly.com"},
   {s:"2027-01-19", e:"2027-02-20", n:"Dracula: A Comedy of Terrors", a:"kw", c:"theater", v:"Red Barn Theatre", b:"Billed as the funniest, campiest night of theater in Key West.", url:"https://redbarntheatre.com", tix:true, src:"keysweekly.com"},
   {s:"2027-01-20", n:"Yacht Rock Revue", a:"kw", c:"music", time:"7:30 pm", v:"Coffee Butler Amphitheater", tix:true, src:"Michele's January guide"},
@@ -223,15 +230,22 @@ var EVENTS = [
   {s:"2027-01-25", n:"The Jayhawks", a:"kw", c:"music", time:"8 pm", v:"Key West Theater", url:"https://thekeywesttheater.com", tix:true, src:"Michele's January guide"},
   {s:"2027-01-26", e:"2027-01-30", n:"Mile 0 Fest (10th anniversary)", a:"kw", c:"music", v:"Truman Waterfront & venues island-wide", b:"Five days of Red Dirt, Americana and Texas country. Badges go fast.", url:"https://mile0fest.com", tix:true, src:"ticketnews.com"},
   {s:"2027-01-27", e:"2027-01-31", n:"Key West Food & Wine Festival", a:"kw", c:"food", v:"Around town", b:"Wine strolls down Duval, chef dinners and tastings. Every event is ticketed, 21+, and most sell out.", url:"https://keywestfoodandwinefestival.com", tix:true, src:"keysweekly.com"},
+  {s:"2027-01-28", e:"2027-02-06", n:"Unnecessary Farce", a:"kw", c:"theater", v:"Waterfront Playhouse, Mallory Square", b:"Two cops, three crooks and a lot of slamming doors. I laughed just reading the description.", url:"https://waterfrontplayhouse.org", tix:true, src:"keysweekly.com"},
+  {s:"2027-02-06", n:"Pete Yorn", a:"kw", c:"music", v:"Key West Theater, 512 Eaton St", url:"https://thekeywesttheater.com", tix:true, src:"jambase.com"},
+  {s:"2027-02-11", e:"2027-02-13", n:"Call Me Elizabeth", a:"kw", c:"theater", v:"Waterfront Playhouse", b:"A Florida premiere: one woman, one morning with Elizabeth Taylor. Only three nights.", url:"https://waterfrontplayhouse.org", tix:true, src:"keysweekly.com"},
   {s:"2027-02-12", e:"2027-02-13", n:"Key West Home Tours (February)", a:"kw", c:"tours", time:"1–4 pm", v:"Old Town", url:"https://www.oirf.org/home-tours", tix:true, src:"oirf.org"},
   {s:"2027-02-13", e:"2027-02-14", n:"Florida Keys Seafood Festival", a:"kw", c:"food", v:"Truman Waterfront Park", b:"Stone crab, Key West pink shrimp, lobster and live music, all supporting local fishermen.", src:"floridarambler.com"},
   {s:"2027-02-14", n:"Valentine's Day Champagne Sunset Sail", a:"kw", c:"holiday", v:"Schooner America 2.0", b:"The most romantic sunset of the year, under sail.", book:"chl-valentine", src:"FareHarbor"},
   {s:"2027-02-20", e:"2027-02-21", n:"Key West Art & Craft Festival", a:"kw", c:"art", v:"Truman Waterfront Park", b:"Key West's biggest outdoor art show. Free.", src:"festivalnet.com"},
   {s:"2027-02-20", e:"2027-02-21", n:"Gigantic Nautical Flea Market", a:"upper", c:"festival", v:"Founders Park, Islamorada", b:"Treasure hunting, boat gear and island finds.", src:"keysweekly.com"},
   {s:"2027-03-02", e:"2027-03-20", n:"Liberation", a:"kw", c:"theater", v:"Red Barn Theatre", b:"Bess Wohl's Pulitzer and Tony winner, in Key West's most intimate playhouse.", url:"https://redbarntheatre.com", tix:true, src:"visitfloridakeys.com"},
+  {s:"2027-03-04", e:"2027-03-20", n:"Come From Away", a:"kw", c:"theater", v:"Waterfront Playhouse", b:"The big-hearted musical about a little town that took in thousands of stranded travelers on 9/11. Bring tissues.", url:"https://waterfrontplayhouse.org", tix:true, src:"keysweekly.com"},
   {s:"2027-03-12", e:"2027-03-13", n:"Key West Home Tours (March)", a:"kw", c:"tours", time:"1–4 pm", v:"Old Town", url:"https://www.oirf.org/home-tours", tix:true, src:"oirf.org"},
   {s:"2027-03-13", e:"2027-03-14", n:"Marathon Seafood Festival", a:"middle", c:"food", v:"Marathon", b:"The Middle Keys fishing fleet cooks its own catch. Family-friendly with a kids' zone.", src:"keysweekly.com"},
   {s:"2027-03-30", e:"2027-04-24", n:"Short Attention Span Theatre", a:"kw", c:"theater", v:"Red Barn Theatre", b:"Short, punchy, funny plays. A perennial favorite.", url:"https://redbarntheatre.com", tix:true, src:"visitfloridakeys.com"},
+  {s:"2027-04-08", e:"2027-04-17", n:"Dial M for Murder", a:"kw", c:"theater", v:"Waterfront Playhouse", b:"A stylish, twisty thriller. Perfect date night before a late dinner on the harbor.", url:"https://waterfrontplayhouse.org", tix:true, src:"keysweekly.com"},
+  {s:"2027-04-11", n:"10,000 Maniacs", a:"kw", c:"music", time:"8 pm", v:"Key West Theater, 512 Eaton St", url:"https://thekeywesttheater.com", tix:true, src:"jambase.com"},
+  {s:"2027-04-16", e:"2027-04-25", n:"Conch Republic Independence Celebration", a:"kw", c:"festival", v:"Schooner Wharf & all over Key West", b:"Ten days celebrating the day Key West 'seceded,' with a drag race on Duval and a bed race. Dates expected; confirm when announced.", url:"https://conchrepublic.com", tent:true, src:"events.keysweekly.com"},
   {s:"2027-04-28", e:"2027-05-02", n:"Key West Songwriters Festival", a:"kw", c:"music", v:"Venues all over Old Town", b:"Five days of mostly free shows from the people who wrote the hits. Dates expected; confirm when announced.", url:"https://keywestsongwritersfestival.com", tent:true, src:"marquesa.com"}
 ];
 
