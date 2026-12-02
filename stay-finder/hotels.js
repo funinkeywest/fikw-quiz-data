@@ -5,6 +5,7 @@
    places. r = region: kw (default), upper, middle, lower; town = for hotel search links.
    Changes show on the site within a few minutes.
    Last updated: 2026-11-24
+   Last updated: 2026-12-02
    ===================================================================== */
 
 window.FIKW_HOTELS = [
@@ -57,8 +58,6 @@ window.FIKW_HOTELS = [
    perks:["Lively pool scene with a bar and food truck","Pet-friendly","Easy parking and a quick drive into Old Town"]},
   {n:"The Laureate Key West", a:"New Town", z:"boutique", p:[1,2], t:["wellness","beach"], f:["pets","quiet"], range:"$170–$320",
    perks:["Calm, modern rooms at a fair price","Pool with cabanas","Pet-friendly"]},
-  {n:"24 North Hotel", a:"New Town, North Roosevelt Blvd", z:"boutique", p:[1,2], t:["beach","food"], f:[], range:"$180–$350",
-   perks:["Big pool and poolside bar","Good value for Key West","Easy drive or ride into Old Town"]},
   {n:"Orchid Key Inn", a:"Upper Duval Street", z:"boutique", p:[2], t:["night","wellness"], f:["walk","adults"], lg:1, range:"$200–$380",
    perks:["Adults-only","Pool and hot tub","Walk to Duval bars and restaurants"]},
   {n:"H2O Suites", a:"Old Town, near Duval", z:"boutique", p:[3], t:["spa","night","wellness"], f:["walk","adults"], range:"$350–$600",
@@ -96,8 +95,6 @@ window.FIKW_HOTELS = [
    perks:["Adults-only","1891 cigar-maker's home with wraparound porches","Breakfast included"]},
   {n:"Ambrosia Key West", a:"Old Town, near the seaport", z:"inn", p:[2], t:["history","arts"], f:["walk","pets"], range:"$220–$400",
    perks:["Pet-friendly tropical compound","Pools and garden suites","Walk to Duval and the seaport"]},
-  {n:"Key Lime Inn", a:"Old Town, Truman Avenue", z:"inn", p:[2], t:["history"], f:["walk"], range:"$200–$350",
-   perks:["Cottages under shady palms","Pool and continental breakfast","Walk to Duval Street"]},
   {n:"Eden House", a:"Old Town, Fleming Street", z:"inn", p:[1,2], t:["history","night"], f:["walk"], range:"$200–$350",
    perks:["Classic, unfussy Old Town hotel","Pool, hammocks and a free happy hour","One block from Duval"]},
   {n:"Douglas House", a:"Old Town, Fleming Street", z:"inn", p:[1,2], t:["night","history"], f:["walk","pets"], lg:1, range:"$180–$320",
@@ -109,9 +106,14 @@ window.FIKW_HOTELS = [
   {n:"Island House", a:"Old Town, William Street", z:"inn", p:[2,3], t:["night","wellness","spa"], f:["walk","adults"], lg:2, men:true, range:"$250–$450",
    note:"Men only, clothing optional",
    perks:["Iconic gay resort with pool, gym and café","On-site spa services","Walk to Duval Street"]},
-  {n:"Equator Resort", a:"Old Town, Fleming Street", z:"inn", p:[2,3], t:["night","wellness"], f:["walk","adults"], lg:2, men:true, range:"$250–$450",
-   note:"Men only, clothing optional",
-   perks:["Popular men's resort","Pool and hot tub","One block from Duval"]},
+  {n:"Bishop Key West", a:"Old Town, Fleming Street", z:"inn", p:[2,3], t:["history","wellness","night"], f:["walk","adults"], range:"$250–$450",
+   perks:["Adults-only (21+) guesthouse in an 1892 building","Two pools, hot tub and a pool bar","Free breakfast, one block from Duval"]},
+  {n:"Almond Tree Inn", a:"Old Town, Truman Avenue", z:"inn", p:[2,3], t:["history","wellness","night"], f:["walk","adults"], range:"$250–$400",
+   perks:["Adults-only","Pool, hot tub and a daily happy hour","Free breakfast, a short walk to Duval"]},
+  {n:"Paradise Inn", a:"Old Town, Simonton Street", z:"inn", p:[2,3], t:["wellness","history"], f:["walk","adults","quiet"], range:"$250–$450",
+   perks:["Adults-only","Lush garden pool and hot tub","Breakfast and an evening wine hour"]},
+  {n:"Tropical Inn", a:"On Duval Street", z:"inn", p:[2,3], t:["night","history","wellness"], f:["walk","adults"], range:"$250–$400",
+   perks:["Adults-only, just 11 rooms","Breakfast basket delivered to your room","Garden pool and hot tub right on Duval"]},
   {n:"New Orleans House", a:"On Duval Street", z:"inn", p:[1,2], t:["night"], f:["walk","adults"], lg:2, men:true, range:"$150–$300",
    note:"Men only, clothing optional",
    perks:["Above the Duval gay bar scene","Rooftop sundeck and pool","Budget-friendly"]},
