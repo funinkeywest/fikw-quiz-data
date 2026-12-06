@@ -23,6 +23,10 @@ document.addEventListener("click", e => {
   else if(/sponsored/.test(a.rel || "") || /fareharbor|stay22|trustedtours|\/conch\//i.test(h)) fikwTrack("booking_click", {link_text: text, link_domain: host});
   else if(host && !/funinkeywest\.com$/.test(host)) fikwTrack("outbound_click", {link_text: text, link_domain: host});
 }, true);
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("#kwsf a[data-go]"); if(!a) return;
+  e.preventDefault(); window.open(a.getAttribute("data-go"), "_blank", "noopener");
+});
 /* ---- Your details: edit these lines ---- */
 const HOST_NAME   = "Michele & Kevin";
 const SITE_URL    = "https://funinkeywest.com";
@@ -419,7 +423,12 @@ function rank(){
     const extra = HOTELS.map(h=>score(h,true,true)).filter(Boolean).filter(x=>!list.some(y=>y.h===x.h));
     list = list.concat(extra.map(x=>({...x, s:x.s-12})));
   }
-  return list.sort((a,b)=>b.s-a.s || a.h.n.localeCompare(b.h.n));
+  /* variety: a small per-visitor nudge (under 1.5 points) so close matches rotate instead of
+     always sorting the same way. The seed travels in share links, so a friend sees the same list. */
+  const seed = state.seed || 0;
+  const jit = n => { let x = seed; for(let i=0;i<n.length;i++) x = Math.imul(x ^ n.charCodeAt(i), 2654435761) >>> 0; return (x % 1000) / 1000 * 1.5; };
+  list.forEach(x => x.sj = x.s + (seed ? jit(x.h.n) : 0));
+  return list.sort((a,b)=>b.sj-a.sj || a.h.n.localeCompare(b.h.n));
 }
 
 const SEASON = {
@@ -441,16 +450,25 @@ function nextLink(){
 }
 function lookUrl(h){
   if(h.url) return h.url;
+  if(h.site) return h.site;                       /* not sold on Booking.com or Hotels.com: hotel's own site */
   const town = h.town || "Key West";
   if(!STAY22_AID) return "https://www.google.com/search?q=" + encodeURIComponent(h.n + " " + town);
-  /* "&" in a hotel name gets cut off when Stay22's site script rewrites the link, so spell it out */
-  const q = new URLSearchParams({aid:STAY22_AID, hotelname:h.n.replace(/\s*&\s*/g," and "), address:town + ", FL", campaign:STAY22_CAMPAIGN, currency:"USD"});
+  /* Checked links (Dec 2026): Stay22 opens the exact hotel instead of guessing from the name,
+     which sent people to error pages and wrong hotels. bk = Booking.com page; hc = Hotels.com page (ho…) or search pick (s…). */
+  const q = new URLSearchParams({aid:STAY22_AID, campaign:STAY22_CAMPAIGN});
+  let provider = "booking";
+  if(h.bk) q.set("link", "https://www.booking.com/hotel/us/" + h.bk + ".html");
+  else if(h.hc){
+    provider = "hotelscom";
+    q.set("link", h.hc.startsWith("ho") ? "https://www.hotels.com/" + h.hc + "/"
+      : "https://www.hotels.com/Hotel-Search?destination=" + encodeURIComponent(town + ", Florida") + "&selected=" + h.hc.slice(1));
+  } else q.set("address", town + ", FL");         /* unknown hotel: a search of the town, never a guess */
   if(datesOk()){ q.set("checkin",state.checkin); q.set("checkout",state.checkout); }
   q.set("adults", String(state.adults));
   if(state.children>0) q.set("children", String(state.children));
-  return "https://www.stay22.com/allez/roam?" + q.toString();
+  return "https://www.stay22.com/allez/" + provider + "?" + q.toString();
 }
-function lookLabel(){ return datesOk() ? "Prices for your dates" : "See photos & prices"; }
+function lookLabel(h){ if(h && h.site) return "Visit the hotel’s website"; return datesOk() ? "Prices for your dates" : "See photos & prices"; }
 
 /* ---------- travel dates (optional) ---------- */
 function datesOk(){
@@ -500,6 +518,7 @@ function labelsSummary(){
 
 let lastRanked = [];
 function showResults(shared){
+  if(!state.seed && !shared) state.seed = 1 + Math.floor(Math.random()*9998);   /* links shared before Dec 6 have no seed: keep their original order */
   fikwTrack(shared ? "shared_view" : "quiz_complete", {where: state.where || "", party: state.party || "", budget: String(state.budget || ""), style: state.style || ""});
   const ranked = rank();
   lastRanked = ranked;
@@ -533,13 +552,13 @@ function showResults(shared){
           ${x.why.length?`<div class="kw-why" aria-label="Why it matches">${x.why.map(w=>`<span>${w}</span>`).join("")}</div>`:""}
           ${x.h.note?`<p class="kw-note">${x.h.note}</p>`:""}
           <ul class="kw-perks">${x.h.perks.map(p=>`<li>${p}</li>`).join("")}</ul>
-          <a class="kw-look" href="${lookUrl(x.h)}" target="_blank" rel="noopener">${lookLabel()} <span aria-hidden="true">→</span></a>
+          <a class="kw-look" href="${lookUrl(x.h)}" data-go="${lookUrl(x.h)}" target="_blank" rel="noopener">${lookLabel(x.h)} <span aria-hidden="true">→</span></a>
         </div>
       </article>`).join("")}
     ${more.length?`
     <div class="kw-more">
       <h3>Also worth a look</h3>
-      <ul>${more.map(x=>`<li><div><b>${x.h.n}</b><small>${x.h.a}${x.h.note?` · ${x.h.note}`:""}</small></div><div class="kw-side"><span class="kw-r">${x.h.range}</span><a class="kw-look kw-sm" href="${lookUrl(x.h)}" target="_blank" rel="noopener" aria-label="See photos and prices for ${x.h.n}">See prices <span aria-hidden="true">→</span></a></div></li>`).join("")}</ul>
+      <ul>${more.map(x=>`<li><div><b>${x.h.n}</b><small>${x.h.a}${x.h.note?` · ${x.h.note}`:""}</small></div><div class="kw-side"><span class="kw-r">${x.h.range}</span><a class="kw-look kw-sm" href="${lookUrl(x.h)}" data-go="${lookUrl(x.h)}" target="_blank" rel="noopener" aria-label="${x.h.site?"Visit the website for":"See photos and prices for"} ${x.h.n}">${x.h.site?"Website":"See prices"} <span aria-hidden="true">→</span></a></div></li>`).join("")}</ul>
     </div>`:""}
     <div class="kw-season">
       <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="var(--sun)"/><g stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M14 2v3M14 23v3M2 14h3M23 14h3M5.5 5.5l2.1 2.1M20.4 20.4l2.1 2.1M5.5 22.5l2.1-2.1M20.4 7.6l2.1-2.1"/></g></svg>
@@ -568,7 +587,7 @@ function showResults(shared){
     window.dispatchEvent(new CustomEvent("fikw:prefill", {detail:{who:a.dataset.who, area:a.dataset.area, arrive:a.dataset.arrive, depart:a.dataset.depart}}));
   }));
   el.querySelectorAll("[data-restart]").forEach(b=>b.addEventListener("click", ()=>{
-    Object.assign(state,{step:0,where:null,party:null,style:null,budget:null,acts:[],musts:[],when:null,checkin:"",checkout:"",adults:2,children:0});
+    Object.assign(state,{step:0,where:null,party:null,style:null,budget:null,acts:[],musts:[],when:null,checkin:"",checkout:"",adults:2,children:0,seed:0});
     el.hidden = true; $("#kwsf-quiz").hidden = false; renderStep();
     try { history.replaceState(null, "", location.pathname + "#stay-finder"); } catch(e){}
     root.scrollIntoView({behavior:"smooth", block:"start"});
@@ -594,7 +613,7 @@ function showResults(shared){
 const STAY_PAGE = "https://funinkeywest.com/find-your-key-west/";
 function shareCode(){
   return [state.where||"any", state.party, state.style, state.budget, state.acts.join("_"), state.musts.join("_"), state.when||"",
-    state.checkin.replace(/-/g,""), state.checkout.replace(/-/g,""), state.adults, state.children].join(".");
+    state.checkin.replace(/-/g,""), state.checkout.replace(/-/g,""), state.adults, state.children, state.seed||""].join(".");
 }
 function shareLink(){ return STAY_PAGE + "?stay=" + shareCode() + "#stay-finder"; }
 function readShare(code){
@@ -604,7 +623,7 @@ function readShare(code){
   const list = (k,v) => (v||"").split("_").filter(x=>x && ok(k,x));
   const d = v => /^\d{8}$/.test(v||"") ? `${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6)}` : "";
   const o = {where:p[0], party:p[1], style:p[2], budget:Number(p[3]), acts:list("acts",p[4]), musts:list("musts",p[5]),
-    when:p[6]||null, checkin:d(p[7]), checkout:d(p[8]), adults:Math.min(10,Math.max(1,Number(p[9])||2)), children:Math.min(6,Math.max(0,Number(p[10])||0))};
+    when:p[6]||null, checkin:d(p[7]), checkout:d(p[8]), adults:Math.min(10,Math.max(1,Number(p[9])||2)), children:Math.min(6,Math.max(0,Number(p[10])||0)), seed:Math.min(9999,Math.max(0,Number(p[11])||0))};
   if(!ok("where",o.where) || !ok("party",o.party) || !ok("style",o.style) || !ok("budget",o.budget) || !o.acts.length) return null;
   if(o.when && !ok("when",o.when)) o.when = null;
   return o;
