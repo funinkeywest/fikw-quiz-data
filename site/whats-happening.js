@@ -364,7 +364,7 @@ function build(){
 
   /* sunset */
   const sunsets = EXPERIENCES.filter(x => x.t.includes("sunset") && !x.ev);
-  const ssFilter = {romantic:x=>x.t.includes("sail") || (x.t.includes("romantic") && !x.t.includes("land")), party:x=>x.t.includes("party"), private:x=>x.t.includes("private"), land:x=>x.t.includes("land"), surprise:()=>true}[state.sunset];
+  const ssFilter = {romantic:x=>x.t.includes("sail") || (x.t.includes("romantic") && !x.t.includes("land")), party:x=>x.t.includes("party"), private:x=>x.t.includes("private"), land:x=>x.t.includes("land"), surprise:()=>true}[state.sunset] || (()=>true);
   let sunsetPicks = pickFrom(sunsets, ssFilter, 3, used, {romantic:["sail","romantic"],party:["party"],private:["private"],land:["land"],surprise:[]}[state.sunset]);
   if(sunsetPicks.length < 3) sunsetPicks = sunsetPicks.concat(pickFrom(sunsets, ()=>true, 3 - sunsetPicks.length, used));
   const moonSail = EXPERIENCES.find(x => x.id === "chl-fullmoon");
@@ -607,7 +607,9 @@ function build(){
 
   <div class="actions noprint">
     ${ON_SITE?`<button class="btn ghost sm" type="button" id="wh-printPlan">Print or save as PDF</button><button class="btn ghost sm" type="button" id="wh-icsPlan">Add events to my calendar</button>`:""}
+    <button class="btn sm" type="button" id="wh-sharePlan">↗ Share this guide</button>
     <button class="btn ghost sm" type="button" id="wh-restart">↺ Start over</button>
+    <span class="note" id="wh-sharedMsg" aria-live="polite" style="flex-basis:100%;margin:4px 0 0"></span>
     
   </div>
   <div class="foot"><b>FUN IN KEY WEST · Your ${esc(monthLabel)} in ${esc(placeName())}</b><span>funinkeywest.com</span></div>
@@ -619,6 +621,18 @@ function build(){
 
   /* actions */
   $("#wh-restart").addEventListener("click", () => { Object.assign(state,{step:0,area:null,stops:[],party:null,first:null,sunset:null,water:[],food:[],night:[],gems:[],occasion:null,spend:null}); el.hidden = true; $("#wh-quiz").hidden = false; $("#wh-intro").hidden = false; renderStep(); ROOT.scrollIntoView({behavior:"smooth"}); });
+  $("#wh-sharePlan").addEventListener("click", async () => {
+    fikwTrack("share_plan");
+    const url = planLink(), out = $("#wh-sharedMsg");
+    try {
+      if(navigator.share){ await navigator.share({title:"Our Keys trip guide", text:"Here's what's happening while we're in the Keys:", url}); return; }
+      await navigator.clipboard.writeText(url);
+      out.textContent = "Link copied. Paste it in Messenger, a text or an email.";
+    } catch(e){
+      if(e && e.name === "AbortError") return;
+      out.innerHTML = `Copy this link: <a href="${esc(url)}">${esc(url)}</a>`;
+    }
+  });
   if(!GUIDE_OFFER.url) $("#wh-guideBtn").addEventListener("click", ev => { ev.preventDefault(); location.href = `mailto:${GUIDE_OFFER.email}?subject=${encodeURIComponent("Custom Keys guide: "+dateLabel)}&body=${encodeURIComponent("Hi Michele! I'd love a custom guide.\n\n"+summaryTags().join(", ")+"\n\n")}`; });
   if(ON_SITE){
     $("#wh-printPlan").addEventListener("click", () => { fikwTrack("print_guide"); window.print(); });
