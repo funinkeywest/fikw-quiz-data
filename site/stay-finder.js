@@ -587,11 +587,22 @@ function copyMatches(){
   }
 }
 
+/* keep the new question in view on phones (shorter steps used to leave people below the quiz) */
+function keepInView(){
+  const q = $("#kwsf-quiz") || root;
+  let off = 12;
+  const hdr = document.querySelector("#main-header, #top-header, .et-l--header, header");
+  if(hdr){ const cs = getComputedStyle(hdr); if((cs.position==="fixed"||cs.position==="sticky") && hdr.getBoundingClientRect().top<=0) off += hdr.offsetHeight; }
+  const top = q.getBoundingClientRect().top;
+  if(top < off || top > window.innerHeight*0.35){
+    window.scrollTo({top: Math.max(0, top + window.pageYOffset - off), behavior:"smooth"});
+  }
+}
 $("#kwsf-next").addEventListener("click", ()=>{
-  if(state.step < STEPS.length-1){ state.step++; renderStep(); }
+  if(state.step < STEPS.length-1){ state.step++; renderStep(); keepInView(); }
   else showResults();
 });
-$("#kwsf-back").addEventListener("click", ()=>{ if(state.step>0){ state.step--; renderStep(); } });
+$("#kwsf-back").addEventListener("click", ()=>{ if(state.step>0){ state.step--; renderStep(); keepInView(); } });
 
 renderStep();
 })();
