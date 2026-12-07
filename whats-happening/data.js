@@ -4,7 +4,7 @@
    rewrites EVENTS and UPDATED; everything else is Michele's to curate.
    ===================================================================== */
 
-var UPDATED = "2026-11-30";
+var UPDATED = "2026-12-07";
 
 /* Areas: kw = Key West, lower = Lower Keys (Stock Island to Big Pine),
    middle = Middle Keys (Marathon), upper = Upper Keys (Key Largo, Islamorada) */
@@ -242,11 +242,17 @@ var EVENTS = [
   {s:"2027-03-04", e:"2027-03-20", n:"Come From Away", a:"kw", c:"theater", v:"Waterfront Playhouse", b:"The big-hearted musical about a little town that took in thousands of stranded travelers on 9/11. Bring tissues.", url:"https://waterfrontplayhouse.org", tix:true, src:"keysweekly.com"},
   {s:"2027-03-12", e:"2027-03-13", n:"Key West Home Tours (March)", a:"kw", c:"tours", time:"1–4 pm", v:"Old Town", url:"https://www.oirf.org/home-tours", tix:true, src:"oirf.org"},
   {s:"2027-03-13", e:"2027-03-14", n:"Marathon Seafood Festival", a:"middle", c:"food", v:"Marathon", b:"The Middle Keys fishing fleet cooks its own catch. Family-friendly with a kids' zone.", src:"keysweekly.com"},
+  {s:"2027-03-13", e:"2027-03-27", n:"Tennessee Williams Key West Festival", a:"kw", c:"festival", v:"Around Old Town", b:"Plays, readings and a birthday toast to the playwright in the town he called home. Dates expected; confirm when announced.", url:"https://www.kwahs.org/tennessee-williams-festival", tent:true, src:"keywestexpress.net"},
+  {s:"2027-03-19", e:"2027-03-20", n:"Keith Sykes", a:"kw", c:"music", v:"Key West Theater, 512 Eaton St", b:"The songwriter who played alongside Jimmy Buffett for years, telling stories between songs. Very Key West.", url:"https://thekeywesttheater.com", tix:true, src:"ourkeywest.com"},
   {s:"2027-03-30", e:"2027-04-24", n:"Short Attention Span Theatre", a:"kw", c:"theater", v:"Red Barn Theatre", b:"Short, punchy, funny plays. A perennial favorite.", url:"https://redbarntheatre.com", tix:true, src:"visitfloridakeys.com"},
+  {s:"2027-04-03", n:"7 Mile Bridge Run", a:"middle", c:"sports", time:"6:45 am", v:"Seven Mile Bridge, Marathon", b:"The one morning a year you can run the Seven Mile Bridge with the sun coming up over the water. Spots fill fast. Date expected; confirm when announced.", url:"https://www.7mbrun.com", tent:true, src:"visitfloridakeys.com"},
+  {s:"2027-04-05", n:"Taste of Key West", a:"kw", c:"food", time:"6–9 pm", v:"Truman Waterfront Park", b:"Dozens of local restaurants serving bites on the waterfront, all to benefit AIDS Help. Come hungry!", tix:true, src:"keywesttourist.com"},
   {s:"2027-04-08", e:"2027-04-17", n:"Dial M for Murder", a:"kw", c:"theater", v:"Waterfront Playhouse", b:"A stylish, twisty thriller. Perfect date night before a late dinner on the harbor.", url:"https://waterfrontplayhouse.org", tix:true, src:"keysweekly.com"},
   {s:"2027-04-11", n:"10,000 Maniacs", a:"kw", c:"music", time:"8 pm", v:"Key West Theater, 512 Eaton St", url:"https://thekeywesttheater.com", tix:true, src:"jambase.com"},
+  {s:"2027-04-14", n:"The Wailers", a:"kw", c:"music", v:"Key West Theater, 512 Eaton St", b:"Bob Marley's legendary band on their Exodus tour. Island reggae on an island, perfect.", url:"https://thekeywesttheater.com", tix:true, src:"ourkeywest.com"},
   {s:"2027-04-16", e:"2027-04-25", n:"Conch Republic Independence Celebration", a:"kw", c:"festival", v:"Schooner Wharf & all over Key West", b:"Ten days celebrating the day Key West 'seceded,' with a drag race on Duval and a bed race. Dates expected; confirm when announced.", url:"https://conchrepublic.com", tent:true, src:"events.keysweekly.com"},
-  {s:"2027-04-28", e:"2027-05-02", n:"Key West Songwriters Festival", a:"kw", c:"music", v:"Venues all over Old Town", b:"Five days of mostly free shows from the people who wrote the hits. Dates expected; confirm when announced.", url:"https://keywestsongwritersfestival.com", tent:true, src:"marquesa.com"}
+  {s:"2027-04-28", e:"2027-05-02", n:"Key West Songwriters Festival", a:"kw", c:"music", v:"Venues all over Old Town", b:"Five days of mostly free shows from the people who wrote the hits. Dates expected; confirm when announced.", url:"https://keywestsongwritersfestival.com", tent:true, src:"marquesa.com"},
+  {s:"2027-06-02", e:"2027-06-06", n:"Key West Pride", a:"kw", c:"festival", v:"Duval Street & Old Town", b:"Five days of parties, a Saturday street fair and the big Sunday parade down Duval. Free and fabulous. Dates expected; confirm when announced.", url:"https://gaykeywestfl.com", tent:true, src:"keywestexpress.net"}
 ];
 
 /* ---------- Things that happen every week (or month) ----------
