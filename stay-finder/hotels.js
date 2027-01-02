@@ -7,6 +7,7 @@
    Last updated: 2026-11-24
    Last updated: 2026-12-02
    Last updated: 2026-12-06 (price links: bk = Booking.com page, hc = Hotels.com page (ho…) or search pick (s…), site = hotel's own site)
+   Last updated: 2027-01-02
    ===================================================================== */
 
 window.FIKW_HOTELS = [
@@ -43,15 +44,15 @@ window.FIKW_HOTELS = [
    perks:["In the middle of Duval Street","Rooftop bar with island-wide sunset views","Historic 1920s hotel"]},
   {n:"The Saint Hotel Key West", bk:"the-saint-hotel-key-west", a:"Old Town, just off Duval", z:"boutique", p:[3], t:["night","food","arts","spa"], f:["walk"], range:"$300–$500",
    perks:["Moody, design-forward boutique hotel","Courtyard pool and cocktail bar","Steps to Duval Street"]},
-  {n:"Kimpton Winslow's Bungalows", hc:"s529611", a:"Old Town, two blocks off Duval", z:"boutique", p:[2,3], t:["history","night","food"], f:["walk"], range:"$250–$450",
+  {n:"Winslow's Bungalows", hc:"s529611", a:"Old Town, two blocks off Duval", z:"boutique", p:[2,3], t:["history","night","food"], f:["walk"], range:"$250–$450",
    perks:["Conch-style bungalows around lush courtyards","Welcomes couples, families and groups","Walk to Duval and the seaport"]},
-  {n:"Kimpton Ella's Cottages", bk:"merlin-guest-house", a:"Old Town, Simonton Street", z:"boutique", p:[2,3], t:["history","arts"], f:["walk","quiet"], range:"$250–$450",
+  {n:"Ella's Cottages", bk:"merlin-guest-house", a:"Old Town, Simonton Street", z:"boutique", p:[2,3], t:["history","arts"], f:["walk","quiet"], range:"$250–$450",
    perks:["Leafy cottage compound, great for groups","Peaceful pool hidden in greenery","Walk to Duval in minutes"]},
-  {n:"Kimpton Lighthouse Hotel", hc:"s1171079", a:"Old Town, across from the Hemingway Home", z:"boutique", p:[2,3], t:["history","arts"], f:["walk"], range:"$250–$450",
+  {n:"Lighthouse Hotel", hc:"s1171079", a:"Old Town, across from the Hemingway Home", z:"boutique", p:[2,3], t:["history","arts"], f:["walk"], range:"$250–$450",
    perks:["Across the street from the Hemingway Home and the lighthouse","Pool and tropical gardens","Quiet end of Duval, still walkable"]},
-  {n:"Kimpton Ridley House", bk:"cypress-house", a:"Old Town, Caroline Street", z:"boutique", p:[3], t:["history","wellness","food","spa"], f:["walk","adults","quiet"], range:"$300–$500",
+  {n:"Ridley House", bk:"cypress-house", a:"Old Town, Caroline Street", z:"boutique", p:[3], t:["history","wellness","food","spa"], f:["walk","adults","quiet"], range:"$300–$500",
    perks:["Adults-only","Intimate front-porch feel, made for honeymooners","Near the Historic Seaport and Duval"]},
-  {n:"Kimpton Fitch Lodge", hc:"ho198596", a:"Old Town, Eaton Street", z:"boutique", p:[2], t:["history","wellness"], f:["walk","quiet"], range:"$200–$400",
+  {n:"Fitch Lodge", hc:"ho198596", a:"Old Town, Eaton Street", z:"boutique", p:[2], t:["history","wellness"], f:["walk","quiet"], range:"$200–$400",
    perks:["Small, quiet retreat on a residential street","Pool and porches","Walk or bike to Duval"]},
   {n:"The Perry Hotel & Marina", bk:"key-west-key-west", a:"Stock Island, 10 minutes from Old Town", z:"boutique", p:[2], t:["fish","food","sail","kayak"], f:["water","pets","quiet"], range:"$220–$400",
    perks:["Full-service marina for fishing charters","Quieter, local-feel Stock Island","Waterfront dining and pet-friendly"]},
@@ -115,6 +116,10 @@ window.FIKW_HOTELS = [
    perks:["Adults-only","Lush garden pool and hot tub","Breakfast and an evening wine hour"]},
   {n:"Tropical Inn", hc:"ho485885", a:"On Duval Street", z:"inn", p:[2,3], t:["night","history","wellness"], f:["walk","adults"], range:"$250–$400",
    perks:["Adults-only, just 11 rooms","Breakfast basket delivered to your room","Garden pool and hot tub right on Duval"]},
+  {n:"Marrero's Guest Mansion", site:"https://www.marreros.com", a:"Old Town, Fleming Street", z:"inn", p:[2,3], t:["history","wellness","night"], f:["walk","adults","quiet"], range:"$250–$450",
+   perks:["Adults-only (21+), just 12 rooms","Restored 1890s Victorian with a saltwater pool","Free breakfast, half a block from Duval"]},
+  {n:"Old Town Manor", site:"https://www.oldtownmanor.com", a:"Old Town, Eaton Street", z:"inn", p:[2,3], t:["history","arts"], f:["walk"], range:"$250–$450",
+   perks:["1886 Victorian inn half a block from Duval","Brick courtyard garden","Free breakfast every morning"]},
   {n:"New Orleans House", hc:"s3073969", a:"On Duval Street", z:"inn", p:[1,2], t:["night"], f:["walk","adults"], lg:2, men:true, range:"$150–$300",
    note:"Men only, clothing optional",
    perks:["Above the Duval gay bar scene","Rooftop sundeck and pool","Budget-friendly"]},
